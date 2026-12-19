@@ -381,9 +381,9 @@ function dayState(state: State, props: CalendarDayProps) {
       : state.value === date
   return {
     date,
-    label: dateFormatter(localeOf(state), { day: "numeric" }).format(
-      Date.UTC(2000, 0, Number(date.slice(8)))
-    ),
+    label: dateFormatter(localeOf(state), { day: "numeric" })
+      .formatToParts(Date.UTC(2000, 0, Number(date.slice(8))))
+      .find((part) => part.type === "day")!.value,
     selected,
     today: state.today === date,
     outside: isOutside(state, props),
